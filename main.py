@@ -1,16 +1,26 @@
-# This is a sample Python script.
+from pathlib import Path
+from kaggle.api.kaggle_api_extended import KaggleApi
 
-# Press Shift+F10 to execute it or replace it with your code.
-# Press Double Shift to search everywhere for classes, files, tool windows, actions, and settings.
+DOWNLOAD_DATASET = True  # Set to False to skip downloading
+DATASET_ID = "hubertsidorowicz/steam-games-dataset-daily-updates"
 
+def download_dataset(dataset: str, path: str = "./data"):
+    data_path = Path(path)
 
-def print_hi(name):
-    # Use a breakpoint in the code line below to debug your script.
-    print(f'Hi, {name}')  # Press Ctrl+F8 to toggle the breakpoint.
+    if not data_path.exists():
+        data_path.mkdir(parents=True, exist_ok=True)
 
+    api = KaggleApi()
+    api.authenticate()
 
-# Press the green button in the gutter to run the script.
+    api.dataset_download_files(
+        dataset=dataset,
+        path=str(data_path),
+        unzip=True
+    )
+
+    print(f"Dataset downloaded to {data_path}")
+
 if __name__ == '__main__':
-    print_hi('PyCharm')
-
-# See PyCharm help at https://www.jetbrains.com/help/pycharm/
+    if DOWNLOAD_DATASET:
+        download_dataset(DATASET_ID)
