@@ -38,6 +38,9 @@ data/*.parquet
 .DS_Store
 Thumbs.db
 
+# Jupyter Book
+_build/
+
 # Distribution / packaging
 build/
 dist/

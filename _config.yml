@@ -1,0 +1,14 @@
+title: Steam Games
+author: DS
+only_build_toc_files: true
+
+execute:
+  execute_notebooks: off
+
+exclude_patterns:
+  - .venv
+  - data
+  - .idea
+  - .github
+  - .devcontainer
+  - _build
