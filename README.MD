@@ -1,4 +1,4 @@
-# Data Science (Python and R)
+# Data Science
 
 ## Setup
 
