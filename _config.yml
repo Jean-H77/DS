@@ -10,5 +10,4 @@ exclude_patterns:
   - data
   - .idea
   - .github
-  - .devcontainer
   - _build

@@ -1,5 +1,4 @@
 ipykernel
-ipywidgets
 pandas
 numpy
 matplotlib
@@ -7,4 +6,3 @@ seaborn
 scikit-learn
 kaggle
 jupyter-book<2
-ghp-import
