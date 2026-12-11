@@ -56,7 +56,6 @@ DS/
 │   ├── 01_eda.ipynb       # first look at the data
 │   ├── 02_clean.ipynb     # cleaning + Indie vs Action review scores
 │   └── 03_model.ipynb     # predicting price from genre
-├── .devcontainer/         # dev container setup
 ├── .github/workflows/     # GitHub Action that builds and deploys the book
 ├── main.py                # downloads the dataset from Kaggle
 ├── requirements.txt       # Python packages

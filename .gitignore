@@ -21,11 +21,6 @@ env/
 # VS Code
 .vscode/
 
-# R
-.Rhistory
-.RData
-.Rproj.user/
-
 # Data files (commonly temporary or large)
 data/*.csv
 data/*.txt
