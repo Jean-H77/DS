@@ -1,35 +1,67 @@
-# Data Science
+# Steam Games - Data Science Project
 
-## Github Pages
+## Project Description
 
-https://jean-h77.github.io/DS/intro.html
+This is a group data science project for our class using the [Steam Games dataset](https://www.kaggle.com/datasets/hubertsidorowicz/steam-games-dataset-daily-updates) from Kaggle. The project has three parts:
 
-## Setup
+1. Exploring the data (EDA)
+2. Cleaning the data and comparing review scores for Indie vs Action games
+3. Predicting a game's price from its genres using linear regression, ridge regression, and gradient boosting
 
-Before running the Python scripts, install the required dependencies.
+The notebooks are also published as a Jupyter Book on GitHub Pages: https://jean-h77.github.io/DS/intro.html
 
-Make sure Python and pip are installed, then run the following command in the project directory:
+## Environment Setup
+
+You need Python 3 and pip installed. Install the required packages from the project folder:
 
 ```bash
 python -m pip install -r requirements.txt
 ```
 
-This will install all the necessary Python packages listed in `requirements.txt`.
+This installs pandas, numpy, matplotlib, seaborn, scikit-learn, kaggle, jupyter-book, and the other packages listed in `requirements.txt`.
 
-## Kaggle Authentication
-
-Before downloading datasets, you must authenticate with your Kaggle account.
-
-Run the following command in your terminal:
+You also need a Kaggle account to download the dataset. Log in with:
 
 ```bash
 kaggle auth login
 ```
 
-Follow the instructions to authenticate your Kaggle account.
+## How to Run
 
-Authentication is required to download datasets using the Kaggle API.
+1. Download the dataset into the `data/` folder:
 
-## Downloading the Dataset
+   ```bash
+   python main.py
+   ```
 
-Once authenticated, run the Python script to download the Steam Games dataset into the `./data` directory.
+2. Open the notebooks in the `notebooks/` folder (in Jupyter, VS Code, or PyCharm) and run them in order:
+   - `01_eda.ipynb`
+   - `02_clean.ipynb`
+   - `03_model.ipynb`
+
+3. (Optional) Build the Jupyter Book locally:
+
+   ```bash
+   jupyter-book build .
+   ```
+
+   The HTML output goes to `_build/html/`.
+
+## File Structure
+
+```
+DS/
+├── data/                  # dataset CSVs (downloaded by main.py, not on GitHub)
+├── notebooks/
+│   ├── 01_eda.ipynb       # first look at the data
+│   ├── 02_clean.ipynb     # cleaning + Indie vs Action review scores
+│   └── 03_model.ipynb     # predicting price from genre
+├── .devcontainer/         # dev container setup
+├── .github/workflows/     # GitHub Action that builds and deploys the book
+├── main.py                # downloads the dataset from Kaggle
+├── requirements.txt       # Python packages
+├── intro.md               # intro page for the Jupyter Book
+├── _config.yml            # Jupyter Book settings
+├── _toc.yml               # Jupyter Book table of contents
+└── README.MD
+```
